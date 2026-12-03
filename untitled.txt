@@ -1,0 +1,673 @@
+# **Expected Goals (xG) Model Project — Master Checklist**
+
+**Project objective:** Build, test and compare four machine learning models to predict the probability of a football shot resulting in a goal, using your dataset of 9,908 shots.
+
+**Group size:** 2 people\
+**Estimated duration:** 7 days\
+**Programming language:** Python\
+**Models:** Logistic Regression, Random Forest, Gradient Boosting and XGBoost
+
+Overall project progress
+
+# **0%**
+
+0 of 241 tasks completed
+
+Shared responsibilities
+
+0 / 180
+
+Person 1
+
+0 / 28
+
+Person 2
+
+0 / 33
+
+&#x20;Copy entire checklist
+
+# **1. Project Setup**
+
+Assigned to: Both
+
+0/8 completed
+
+Establish the main research question *
+
+Define the project objectives *
+
+Assign responsibilities to each group member *
+
+Create a shared GitHub repository or Google Colab workspace *
+
+Create folders for data, notebooks, results and visualizations *
+
+Install Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, XGBoost and mplsoccer *
+
+Import the original CSV dataset *
+
+Create a backup of the original dataset *
+
+# **2. Data Cleaning**
+
+Assigned to: Both
+
+0/11 completed
+
+Inspect all columns in the dataset *
+
+Identify the data type of each column *
+
+Check for missing values *
+
+Check for duplicate shots and verify before removing them *
+
+Check for invalid shot coordinates *
+
+Confirm pitch dimensions and attacking direction *
+
+Verify that the goal column contains only 0 and 1 *
+
+Standardize shot type categories *
+
+Remove unnecessary index columns *
+
+Exclude shot outcome from model inputs to prevent data leakage *
+
+Save the cleaned dataset
+
+# **3. Feature Engineering**
+
+Assigned to: Both
+
+0/10 completed
+
+Identify the coordinates of the goal centre
+
+Identify the coordinates of both goalposts
+
+Calculate distance from each shot to the goal centre
+
+Calculate the shooting angle between the goalposts
+
+Verify distance and angle calculations using example shots
+
+Encode categorical shot types
+
+Select the initial predictor variables
+
+Define the target variable as goal or no goal
+
+Investigate whether original x and y coordinates improve predictions
+
+Save the processed dataset
+
+# **4. Exploratory Data Analysis (EDA)**
+
+Assigned to: Both
+
+0/15 completed
+
+Calculate total shots and goals
+
+Calculate overall shot conversion rate
+
+Calculate conversion rate by shot type
+
+Calculate descriptive statistics for distance and angle
+
+Analyze the distribution of shot distances
+
+Analyze the distribution of shooting angles
+
+Analyze goals and misses by location
+
+Analyze shots and goals by team
+
+Create a shot location scatter plot
+
+Create a shot density heatmap
+
+Create a distance versus goal conversion graph
+
+Create an angle versus goal conversion graph
+
+Create a shot type versus conversion rate graph
+
+Investigate relationships between numerical features
+
+Summarize key findings from exploratory analysis
+
+# **5. Training and Testing Preparation**
+
+Assigned to: Both
+
+0/11 completed
+
+Separate independent variables (X) and dependent variable (y)
+
+Create an 80/20 train-test split grouped by match ID
+
+Set a fixed random seed for reproducibility
+
+Confirm no matches overlap between training and testing sets
+
+Check goal conversion rates in both datasets
+
+Create a shared preprocessing pipeline fitted only on training data
+
+Standardize numerical features where appropriate
+
+Establish a constant-probability baseline using the training conversion rate
+
+Create a shared five-fold grouped cross-validation strategy
+
+Ensure both group members use identical data splits and evaluation metrics
+
+Keep the final testing data separate from model development
+
+# **6. Model 1 — Logistic Regression**
+
+Assigned to: Person 1
+
+0/13 completed
+
+Research how logistic regression works
+
+Understand the sigmoid function
+
+Explain how logistic regression produces goal probabilities
+
+Import the logistic regression classifier
+
+Initialize the model
+
+Train the initial model
+
+Perform grouped cross-validation
+
+Tune regularization strength (C)
+
+Select the best model configuration
+
+Analyze and interpret model coefficients
+
+Generate final test-set xG predictions
+
+Save the trained model
+
+Record evaluation metrics
+
+# **7. Model 2 — Random Forest**
+
+Assigned to: Person 1
+
+0/15 completed
+
+Research how decision trees work
+
+Understand bagging and random forests
+
+Import the random forest classifier
+
+Initialize the model
+
+Train the initial model
+
+Perform grouped cross-validation
+
+Tune the number of trees (n_estimators)
+
+Tune maximum tree depth (max_depth)
+
+Tune minimum samples per leaf (min_samples_leaf)
+
+Check for overfitting
+
+Select the best model configuration
+
+Analyze feature importance
+
+Generate final test-set xG predictions
+
+Save the trained model
+
+Record evaluation metrics
+
+# **8. Model 3 — Gradient Boosting**
+
+Assigned to: Person 2
+
+0/15 completed
+
+Research how gradient boosting works
+
+Understand sequential learning and boosting
+
+Import the gradient boosting classifier
+
+Initialize the model
+
+Train the initial model
+
+Perform grouped cross-validation
+
+Tune the learning rate
+
+Tune the number of estimators
+
+Tune maximum tree depth
+
+Check for overfitting
+
+Select the best model configuration
+
+Analyze feature importance
+
+Generate final test-set xG predictions
+
+Save the trained model
+
+Record evaluation metrics
+
+# **9. Model 4 — XGBoost**
+
+Assigned to: Person 2
+
+0/18 completed
+
+Research how XGBoost works
+
+Understand the differences between XGBoost and traditional gradient boosting
+
+Understand regularization in XGBoost
+
+Import the XGBoost classifier
+
+Initialize the model
+
+Train the initial model
+
+Perform grouped cross-validation
+
+Tune the learning rate
+
+Tune the number of estimators
+
+Tune maximum tree depth
+
+Tune subsample and colsample_bytree
+
+Experiment with regularization parameters
+
+Check for overfitting
+
+Select the best model configuration
+
+Analyze feature importance
+
+Generate final test-set xG predictions
+
+Save the trained model
+
+Record evaluation metrics
+
+# **10. Model Evaluation**
+
+Assigned to: Both
+
+0/16 completed
+
+Finalize all four model configurations before evaluating the test set
+
+Calculate ROC AUC for each model
+
+Calculate Brier score for each model
+
+Calculate log loss for each model
+
+Calculate precision-recall AUC for each model
+
+Compare training and cross-validation performance
+
+Calculate total predicted xG for each model
+
+Compare predicted xG against actual goals
+
+Evaluate non-penalty shots separately
+
+Evaluate performance across different shot types
+
+Evaluate performance across different distance ranges
+
+Evaluate model calibration
+
+Compare all four models against the constant baseline
+
+Create a final model performance comparison table
+
+Select the preferred model based on cross-validation probability metrics
+
+Report final held-out test performance without further tuning
+
+# **11. Model Evaluation Visualizations**
+
+Assigned to: Both
+
+0/13 completed
+
+Create a combined ROC curve for all four models
+
+Create a precision-recall curve
+
+Create calibration curves for all four models
+
+Create a ROC AUC comparison bar chart
+
+Create a Brier score comparison bar chart
+
+Create a log loss comparison bar chart
+
+Create a logistic regression coefficient chart
+
+Create a random forest feature importance chart
+
+Create a gradient boosting feature importance chart
+
+Create an XGBoost feature importance chart
+
+Create an actual goals versus predicted xG comparison chart
+
+Label all charts and include appropriate legends
+
+Save all visualizations
+
+# **12. Expected Goals Application**
+
+Assigned to: Both
+
+0/16 completed
+
+Generate out-of-fold xG predictions for the full dataset using a leakage-free procedure
+
+Add predicted xG values to the dataset
+
+Verify that all predicted xG values are between 0 and 1
+
+Manually inspect predictions for realistic shot locations
+
+Compare close-range and long-range shot predictions
+
+Compare central and wide-angle shot predictions
+
+Calculate total expected goals for each team
+
+Calculate expected goals per match for each team
+
+Calculate expected goals per shot for each team
+
+Calculate actual goals minus expected goals (G − xG)
+
+Calculate non-penalty expected goals (npxG)
+
+Rank teams by total expected goals
+
+Identify teams outperforming their expected goals
+
+Identify teams underperforming their expected goals
+
+Analyze selected individual matches
+
+Export the final dataset with xG predictions
+
+# **13. Football Analytics Visualizations**
+
+Assigned to: Both
+
+0/11 completed
+
+Create a football pitch using mplsoccer
+
+Create an expected goals probability heatmap
+
+Create a shot map with circle sizes representing xG
+
+Distinguish goals and misses on the shot map
+
+Create shot maps for selected teams
+
+Create shot maps for selected matches
+
+Create a team expected goals ranking chart
+
+Create an actual goals versus expected goals scatter plot
+
+Create an overperformance and underperformance bar chart
+
+Create an xG per shot comparison across teams
+
+Write interpretations of the football analytics findings
+
+# **14. Discussion and Limitations**
+
+Assigned to: Both
+
+0/15 completed
+
+Explain which model performed best and why
+
+Discuss differences between statistical and machine learning models
+
+Discuss the trade-off between interpretability and complexity
+
+Discuss the importance of probability calibration
+
+Discuss the imbalance between goals and non-goals
+
+Discuss potential overfitting
+
+Discuss the effect of penalties on model performance
+
+Discuss limitations of the dataset size and coverage
+
+Discuss the absence of goalkeeper positioning data
+
+Discuss the absence of defensive pressure data
+
+Discuss the absence of shot body part information
+
+Explain why goals above xG do not necessarily prove superior finishing ability
+
+Discuss potential additional features
+
+Discuss testing on another season or league
+
+Identify opportunities for future improvements
+
+# **15. Final Research Report**
+
+Assigned to: Both
+
+0/25 completed
+
+Create a title page
+
+Write the abstract or executive summary
+
+Write the introduction
+
+Explain what expected goals is
+
+State the research question
+
+Explain the project objectives
+
+Research existing xG models and relevant literature
+
+Describe the dataset and its source
+
+Explain data cleaning procedures
+
+Explain feature engineering and include formulas
+
+Present exploratory data analysis
+
+Explain the training and testing methodology
+
+Explain logistic regression
+
+Explain random forest
+
+Explain gradient boosting
+
+Explain XGBoost
+
+Explain hyperparameter tuning
+
+Explain evaluation metrics
+
+Present the model comparison results
+
+Present the football analytics results
+
+Write the discussion
+
+Write the limitations section
+
+Write the conclusion
+
+Include references and citations
+
+Proofread and format the final report
+
+# **16. Final Presentation**
+
+Assigned to: Both
+
+0/17 completed
+
+Create the title slide
+
+Introduce the research question
+
+Explain expected goals and its importance
+
+Introduce the dataset
+
+Explain feature engineering
+
+Present exploratory data analysis
+
+Explain the four models
+
+Explain the evaluation methodology
+
+Present model performance comparisons
+
+Present calibration results
+
+Present expected goals heatmaps and shot maps
+
+Present team-level findings
+
+Discuss limitations and future improvements
+
+Present the final conclusion
+
+Divide speaking responsibilities
+
+Practice the presentation
+
+Prepare for potential questions
+
+# **17. Final Submission**
+
+Assigned to: Both
+
+0/12 completed
+
+Organize all project files
+
+Remove unnecessary and experimental code
+
+Add comments to important code sections
+
+Create a requirements.txt file
+
+Create a README explaining how to reproduce the project
+
+Verify that all notebooks run from beginning to end
+
+Verify that results are reproducible
+
+Check that both group members contributed
+
+Check the final report for errors
+
+Check the final presentation for errors
+
+Confirm that the final prediction dataset is included
+
+Submit all required project materials
+
+# **Suggested division of work**
+
+| Responsibility            | Person 1 | Person 2 |
+| ------------------------- | -------- | -------- |
+| Data cleaning             | ✓        | ✓        |
+| Feature engineering       | ✓        | ✓        |
+| Exploratory data analysis | ✓        | ✓        |
+| Logistic regression       | ✓        |          |
+| Random forest             | ✓        |          |
+| Gradient boosting         |          | ✓        |
+| XGBoost                   |          | ✓        |
+| Model comparison          | ✓        | ✓        |
+| Team performance analysis | ✓        |          |
+| xG heatmaps and shot maps |          | ✓        |
+| Research report           | ✓        | ✓        |
+| Presentation              | ✓        | ✓        |
+
+# **Suggested timeline**
+
+| Day   | Objective                                            |
+| ----- | ---------------------------------------------------- |
+| Day 1 | Project setup, data cleaning and feature engineering |
+| Day 2 | Exploratory data analysis and training preparation   |
+| Day 3 | Logistic regression and gradient boosting            |
+| Day 4 | Random forest and XGBoost                            |
+| Day 5 | Hyperparameter tuning and model evaluation           |
+| Day 6 | Football analytics and visualizations                |
+| Day 7 | Final report, presentation and submission            |
+
+# **Definition of a completed project**
+
+**Final deliverables**
+
+0/12
+
+Cleaned and processed dataset
+
+Four trained xG models
+
+Hyperparameter tuning results
+
+Model performance comparison table
+
+ROC and calibration curves
+
+Complete dataset with xG predictions
+
+Expected goals heatmap
+
+Football shot maps
+
+Team performance analysis
+
+Final research report
+
+Final presentation
+
+Reproducible code repository
+
+**Note:** This is a comprehensive checklist, not a minimum requirements list. I included the report, presentation, GitHub repository and advanced evaluation methods assuming this is an academic data science project. You can remove any deliverables that your professor does not require. Many of the individual tasks only take a few minutes, and much of the code can be reused across all four models.
